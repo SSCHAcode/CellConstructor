@@ -3684,15 +3684,24 @@ WARNING: Effective charges are not accounted by this method
 
             # Check if this q = -q + G
             is_minus_q = False
+            dynmat_at_iq = None
             if Methods.get_min_dist_into_cell(bg, q, -q) < 1e-6:
                 is_minus_q = True
 
                 # The dynamical matrix must be real
-                re_part = np.real(self.dynmats[iq])
+                dynmat_at_iq = self.dynmats[iq]
+                re_part = np.real(dynmat_at_iq)
 
-                assert np.max(np.abs(np.imag(self.dynmats[iq]))) < __EPSILON__, "Error, at point {} (q = -q + G) the dynamical matrix is complex".format(iq)
+                assert np.max(np.abs(np.imag(dynmat_at_iq))) < __EPSILON__, "Error, at point {} (q = -q + G) the dynamical matrix is complex".format(iq)
 
-                # Enforce reality to avoid complex polarization vectors
+                # Enforce reality to avoid complex polarization vectors.  The
+                # following diagonalization must see the enforced-real matrix,
+                # but writing it back into self.dynmats is a side effect that
+                # mutates the caller's Phonons object: the tiny (~1e-8)
+                # imaginary part removed here changes the bytes of a shared
+                # matrix (e.g. tdscha's byte-exact interpolation fingerprint).
+                # The original matrix is restored right after the
+                # diagonalization below.
                 self.dynmats[iq] = re_part
 
             # Check if this is gamma (to apply the LO-TO splitting)
@@ -3728,6 +3737,11 @@ WARNING: Effective charges are not accounted by this method
                     wq, eq = timer.execute_timed_function(self.DyagDinQ, iq)
                 else:
                     wq, eq = self.DyagDinQ(iq)
+
+            if is_minus_q:
+                # Undo the temporary reality enforcement: DiagonalizeSupercell
+                # must not mutate the dynamical matrices it was given.
+                self.dynmats[iq] = dynmat_at_iq
 
             # Store the frequencies and the polarization vectors
             w_q[:, iq] = wq
@@ -4023,18 +4037,27 @@ WARNING: Effective charges are not accounted by this method
 
             # Check if this q = -q + G
             is_minus_q = False
+            dynmat_at_iq = None
             if Methods.get_min_dist_into_cell(bg, q, -q) < 1e-6:
                 is_minus_q = True
 
                 # The dynamical matrix must be real
-                re_part = np.real(self.dynmats[iq])
+                dynmat_at_iq = self.dynmats[iq]
+                re_part = np.real(dynmat_at_iq)
 
-                if np.max(np.abs(np.imag(self.dynmats[iq]))) > __EPSILON__:
+                if np.max(np.abs(np.imag(dynmat_at_iq))) > __EPSILON__:
                     self.save_qe("error_dyn")
 
-                assert np.max(np.abs(np.imag(self.dynmats[iq]))) < __EPSILON__, "Error, at point {} (q = -q + G) the dynamical matrix is complex".format(iq)
+                assert np.max(np.abs(np.imag(dynmat_at_iq))) < __EPSILON__, "Error, at point {} (q = -q + G) the dynamical matrix is complex".format(iq)
 
-                # Enforce reality to avoid complex polarization vectors
+                # Enforce reality to avoid complex polarization vectors.  The
+                # following diagonalization must see the enforced-real matrix,
+                # but writing it back into self.dynmats is a side effect that
+                # mutates the caller's Phonons object: the tiny (~1e-8)
+                # imaginary part removed here changes the bytes of a shared
+                # matrix (e.g. tdscha's byte-exact interpolation fingerprint).
+                # The original matrix is restored right after the
+                # diagonalization below.
                 self.dynmats[iq] = re_part
 
             # Check if this is gamma (to apply the LO-TO splitting)
@@ -4070,6 +4093,11 @@ WARNING: Effective charges are not accounted by this method
                     wq, eq = timer.execute_timed_function(self.DyagDinQ, iq)
                 else:
                     wq, eq = self.DyagDinQ(iq)
+
+            if is_minus_q:
+                # Undo the temporary reality enforcement: DiagonalizeSupercell
+                # must not mutate the dynamical matrices it was given.
+                self.dynmats[iq] = dynmat_at_iq
 
             # Store the frequencies and the polarization vectors
             w_q[:, iq] = wq
