@@ -16,4 +16,7 @@ In this way it is a very clean module
 #from Methods import QHA_FreeEnergy
 
 
+# Keep in step with meson.build and pyproject.toml.
+__version__ = "1.7.0"
+
 __all__ = ["Structure", "Methods", "Phonons", "Manipulate", "symmetries", "ForceTensor"]
