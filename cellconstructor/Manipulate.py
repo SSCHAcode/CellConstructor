@@ -9,7 +9,6 @@ from __future__ import print_function
 from __future__ import division 
 import time
 import os
-import six
 
 import numpy as np
 import scipy, scipy.optimize
@@ -1458,7 +1457,7 @@ def GetSecondOrderDipoleMoment(original_dyn, structures, effective_charges, T, s
 
     # Read the structures
     new_structures = []
-    if isinstance(structures[0], six.string_types):
+    if isinstance(structures[0], str):
         # Here we replace the string loading
         for i, sname in enumerate(structures):
             if not os.path.exists(sname):
@@ -1472,7 +1471,7 @@ def GetSecondOrderDipoleMoment(original_dyn, structures, effective_charges, T, s
         
     # Read the effective charges
     new_eff_charges = []
-    if isinstance(effective_charges[0], six.string_types):
+    if isinstance(effective_charges[0], str):
         # Here we replace the string loading
         for i, sname in enumerate(effective_charges):
             if not os.path.exists(sname):
