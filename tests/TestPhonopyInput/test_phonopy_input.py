@@ -96,4 +96,5 @@ def test_phonopy_input_ev_angstrom(tmp_path):
 
 
 if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     test_phonopy_input()

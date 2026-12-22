@@ -68,4 +68,5 @@ def test_unfold_symmetry():
     print ( np.sqrt(np.sum((new_structure.coords - structure.coords)**2)))
 
 if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     test_unfold_symmetry()

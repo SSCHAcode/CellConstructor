@@ -54,4 +54,5 @@ def test_tc():
             if(key == key1):
                 np.testing.assert_allclose(tc.kappa[key], tc1.kappa[key1], atol = 1.0e-6)
 if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     test_tc()

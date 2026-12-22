@@ -66,5 +66,6 @@ def test_supercell_replica():
     print (np.sqrt(np.sum((new_structure.coords - super_struct.coords)**2)))
 
 if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     test_supercell_replica()
     

@@ -126,4 +126,5 @@ def test_interpolate_with_tensor(dyn_name, nqirr, target_cell):
 
     
 if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     test_interpolate_with_tensor(*TEST_DYN[0])

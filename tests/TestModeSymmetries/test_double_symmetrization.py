@@ -214,4 +214,5 @@ def test_double_symmetrization(verbose = False):
 
     
 if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     test_double_symmetrization(verbose = True)

@@ -46,4 +46,5 @@ def test_cell_convertion():
     #view(conventional_cell_str.get_ase_atoms())
 
 if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     test_cell_convertion()

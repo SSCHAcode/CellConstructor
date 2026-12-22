@@ -31,5 +31,6 @@ def test_isotropy():
     print ("File prepared in 'isotropy_findsym.in'")
 
 if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     test_isotropy()
     

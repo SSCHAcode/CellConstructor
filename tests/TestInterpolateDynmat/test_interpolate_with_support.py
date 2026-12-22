@@ -34,5 +34,6 @@ def test_interpolate_with_support():
     new_dyn.save_qe("new_dyn")
 
 if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     test_interpolate_with_support()
     

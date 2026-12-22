@@ -44,5 +44,6 @@ def test_ir_activity():
 
 
 if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     print(INFO)
     test_ir_activity()
