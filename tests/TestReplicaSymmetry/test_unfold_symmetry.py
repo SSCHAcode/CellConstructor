@@ -16,15 +16,15 @@ import sys, os
 import pytest
 
 
+@pytest.mark.usefixtures("tmp_workdir")
 def test_unfold_symmetry():
     total_path = os.path.dirname(os.path.abspath(__file__))
-    os.chdir(total_path)
 
 
 
     # Load the structure
     structure = CC.Structure.Structure()
-    structure.read_scf("unit_cell_structure.scf")
+    structure.read_scf(os.path.join(total_path, "unit_cell_structure.scf"))
 
     # Get symmetries
     qe_sym = CC.symmetries.QE_Symmetry(structure)
@@ -68,4 +68,5 @@ def test_unfold_symmetry():
     print ( np.sqrt(np.sum((new_structure.coords - structure.coords)**2)))
 
 if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     test_unfold_symmetry()

@@ -13,9 +13,9 @@ import pytest
 import sys, os
 import pytest
 
+@pytest.mark.usefixtures("tmp_workdir")
 def test_phonon_gamma():
     total_path = os.path.dirname(os.path.abspath(__file__))
-    os.chdir(total_path)
 
 
     RyToCm = 109691.40235
@@ -26,7 +26,7 @@ def test_phonon_gamma():
     """
 
     # Load the QE dynmat
-    hydrogen_structure = CC.Phonons.Phonons("hydrogen_dyn")
+    hydrogen_structure = CC.Phonons.Phonons(os.path.join(total_path, "hydrogen_dyn"))
 
     # Show the structure with the ASE viewer
     hydrogen_structure.structure.fix_coords_in_unit_cell()
@@ -47,4 +47,5 @@ def test_phonon_gamma():
 
 
 if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     test_phonon_gamma()

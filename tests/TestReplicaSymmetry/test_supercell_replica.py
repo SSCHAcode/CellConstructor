@@ -10,14 +10,14 @@ import sys, os
 
 import pytest
 
+@pytest.mark.usefixtures("tmp_workdir")
 def test_supercell_replica():
     total_path = os.path.dirname(os.path.abspath(__file__))
-    os.chdir(total_path)
 
 
     # Load the structure
     struct = CC.Structure.Structure()
-    struct.read_scf("unit_cell_structure.scf")
+    struct.read_scf(os.path.join(total_path, "unit_cell_structure.scf"))
 
     # Generate a supercell
     super_struct = struct.generate_supercell((2,2,1))
@@ -66,5 +66,6 @@ def test_supercell_replica():
     print (np.sqrt(np.sum((new_structure.coords - super_struct.coords)**2)))
 
 if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     test_supercell_replica()
     

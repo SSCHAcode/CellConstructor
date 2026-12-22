@@ -4,6 +4,7 @@ import cellconstructor as CC
 import cellconstructor.Phonons
 
 import numpy as np
+import pytest
 
 # Frequencies (cm^-1) of the bcc Nb fixture on the commensurate q grid,
 # computed independently with phonopy 2.x from the same
@@ -35,12 +36,12 @@ def check_dyn(dyn):
     assert np.allclose(freqs_cm, REFERENCE_FREQS_CM, atol=0.01)
 
 
+@pytest.mark.usefixtures("tmp_workdir")
 def test_phonopy_input():
     total_path = os.path.dirname(os.path.abspath(__file__))
-    os.chdir(total_path)
 
     dyn = CC.Phonons.Phonons()
-    dyn.load_phonopy("phonopy.yaml")
+    dyn.load_phonopy(os.path.join(total_path, "phonopy.yaml"))
 
     check_dyn(dyn)
 
@@ -95,4 +96,5 @@ def test_phonopy_input_ev_angstrom(tmp_path):
 
 
 if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     test_phonopy_input()

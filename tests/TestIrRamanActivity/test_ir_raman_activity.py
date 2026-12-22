@@ -15,13 +15,12 @@ We use a simple program to test what are the IR active modes of ice XI.
 """
 
 #@pytest.mark.skip(reason="Not implemented")
+@pytest.mark.usefixtures("tmp_workdir")
 def test_ir_activity():
-    # Change to the local path
     total_path = os.path.dirname(os.path.abspath(__file__))
-    os.chdir(total_path)
     
     # Load the dynamical matrix
-    dyn = CC.Phonons.Phonons("dynmat")
+    dyn = CC.Phonons.Phonons(os.path.join(total_path, "dynmat"))
 
     # Symmetrize and apply the acoustic sum rule
     dyn.Symmetrize()
@@ -45,5 +44,6 @@ def test_ir_activity():
 
 
 if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     print(INFO)
     test_ir_activity()

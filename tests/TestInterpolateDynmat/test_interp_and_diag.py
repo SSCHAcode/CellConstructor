@@ -12,14 +12,13 @@ TEST_DYN = [("../TestSymmetriesSupercell/SnSe.dyn.2x2x2", 3, (4,4,1)),
             ("../TestSymmetriesSupercell/skydyn_", 4, (6,6,1))]
 
 @pytest.mark.parametrize("dyn_name, nqirr, target_cell", TEST_DYN)
+@pytest.mark.usefixtures("tmp_workdir")
 def test_interp_and_diag(dyn_name, nqirr, target_cell):
-    # Move in the directory of the script
     total_path = os.path.dirname(os.path.abspath(__file__))
-    os.chdir(total_path)
 
     
     # Load the dynamical matrix
-    dyn = CC.Phonons.Phonons(dyn_name, nqirr)
+    dyn = CC.Phonons.Phonons(os.path.join(total_path, dyn_name), nqirr)
 
     # Perform the interpolation
     interp_dyn = dyn.Interpolate(dyn.GetSupercell(),
@@ -58,4 +57,5 @@ def test_interp_and_diag(dyn_name, nqirr, target_cell):
 
     
 if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     test_interp_and_diag(*TEST_DYN[0])

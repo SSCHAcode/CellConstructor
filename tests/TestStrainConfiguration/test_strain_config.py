@@ -18,9 +18,9 @@ import pytest
 
 # Test both at 0 K and at fixed temperature
 @pytest.mark.parametrize("T", [0, 100])
+@pytest.mark.usefixtures("tmp_workdir")
 def test_strain_config(T):
     total_path = os.path.dirname(os.path.abspath(__file__))
-    os.chdir(total_path)
 
     # Ry to cm-1 conversion
     RyToCm=109737.37595
@@ -28,12 +28,12 @@ def test_strain_config(T):
     EPS = 1e-6
 
     # Load the dynamical matrix
-    dynmat = CC.Phonons.Phonons("ice.dyn", full_name = True)
+    dynmat = CC.Phonons.Phonons(os.path.join(total_path, "ice.dyn"), full_name = True)
 
     # Load the configuration (it is written in alat units from the dyn)
     # And assign it the same cell as the dynamical matrix
     config = CC.Structure.Structure()
-    config.read_scf("config.scf", alat = dynmat.alat)
+    config.read_scf(os.path.join(total_path, "config.scf"), alat = dynmat.alat)
     config.unit_cell = dynmat.structure.unit_cell.copy()
     config.has_unit_cell = True
 
@@ -77,4 +77,5 @@ def test_strain_config(T):
 
 
 if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     test_strain_config(100)

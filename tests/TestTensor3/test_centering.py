@@ -10,16 +10,15 @@ import cellconstructor.ForceTensor
 import pytest
 import sys, os
 
+@pytest.mark.usefixtures("tmp_workdir")
 def test_centering():
-    # Go in the current directory
     total_path = os.path.dirname(os.path.abspath(__file__))
-    os.chdir(total_path)
 
     # Load the structure and the dynamical matrix
-    dyn = CC.Phonons.Phonons("dyn")
+    dyn = CC.Phonons.Phonons(os.path.join(total_path, "dyn"))
     
     # Load the tensor (binary format)
-    d3 = np.load("d3_realspace_sym.npy")
+    d3 = np.load(os.path.join(total_path, "d3_realspace_sym.npy"))
 
 
     # Now we can define a tensor
@@ -45,6 +44,7 @@ def test_centering():
 
 
 if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     test_centering()
     
     

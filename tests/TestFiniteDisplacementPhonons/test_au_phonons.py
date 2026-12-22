@@ -12,6 +12,7 @@ import pytest
 
 
 @pytest.mark.parametrize("supercell", [(2,2,2), (3,3,3)])
+@pytest.mark.usefixtures("tmp_workdir")
 def test_phonons_finite_displacements(supercell, debug=False):
     """Test the phonons using finite displacements"""
     timer = CC.Timer.Timer(active=True)
