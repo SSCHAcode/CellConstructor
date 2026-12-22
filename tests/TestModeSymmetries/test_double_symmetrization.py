@@ -13,15 +13,15 @@ try:
 except:
     __SPGLIB__ = False
     
+@pytest.mark.usefixtures("tmp_workdir")
 def test_double_symmetrization(verbose = False):
     total_path = os.path.dirname(os.path.abspath(__file__))
-    os.chdir(total_path)
 
     if not __SPGLIB__:
         pytest.skip("spglib needed for this test")
 
     # Load the SnTe matrix
-    dyn = CC.Phonons.Phonons("SnTe_sscha", 3)
+    dyn = CC.Phonons.Phonons(os.path.join(total_path, "SnTe_sscha"), 3)
     dyn.Symmetrize(use_spglib = True)
     
     w, pols = dyn.DiagonalizeSupercell()

@@ -15,15 +15,15 @@ import sys, os
 import pytest
 
 
+@pytest.mark.usefixtures("tmp_workdir")
 def test_cell_convertion():
 
     total_path = os.path.dirname(os.path.abspath(__file__))
-    os.chdir(total_path)
 
 
     # Load the structure from the scf file
     primitive_cell_str = CC.Structure.Structure()
-    primitive_cell_str.read_scf("primitive_cell.scf")
+    primitive_cell_str.read_scf(os.path.join(total_path, "primitive_cell.scf"))
 
     # Use ase visualizer to show the structure in the primitive cell
     #view(primitive_cell_str.get_ase_atoms())
@@ -37,7 +37,7 @@ def test_cell_convertion():
 
     # Do the same with the hydrogen
     pcell = CC.Structure.Structure()
-    pcell.read_scf("hydrogen.scf")
+    pcell.read_scf(os.path.join(total_path, "hydrogen.scf"))
     #view(pcell.get_ase_atoms())
     pcell.get_strct_conventional_cell().save_scf("hydrogen_conventiona.scf")
     #view(pcell.get_strct_conventional_cell().get_ase_atoms())

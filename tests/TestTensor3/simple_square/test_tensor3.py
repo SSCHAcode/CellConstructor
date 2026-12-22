@@ -5,6 +5,7 @@ import cellconstructor.ForceTensor
 import cellconstructor.Structure
 
 import numpy as np
+import pytest
 
 import itertools
 
@@ -15,6 +16,7 @@ simple_structure.unit_cell[2,2]=10
 simple_structure.has_unit_cell = True
 
 
+@pytest.mark.usefixtures("tmp_workdir")
 def test_save_simple_tensor():
     
     supercell_size = (2,2,1)
